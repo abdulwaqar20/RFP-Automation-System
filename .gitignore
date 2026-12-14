@@ -1,0 +1,8 @@
+venv
+files.py
+PROJECT_DOCUMENTATION.md
+PROJECT_DUMP.md
+RFP_SCORE_CHANGE_PLAN.txt
+CDNs-RFP.pdf
+.dist
+__pycache__
