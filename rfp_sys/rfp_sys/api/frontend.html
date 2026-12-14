@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RFP proposal builder</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="brand"><div class="in">
+    <span class="logo"><img alt="Sapphire Consulting Services" src="logo.png" onerror="this.parentNode.classList.add('nologo')"></span>
+    <h1>Technical Solution Generator</h1>
+    <div class="right">
+      <div id="model" role="status" aria-live="polite"><span class="md"></span><span class="mt"></span></div>
+      <button id="newbtn" class="ghost" style="display:none">New RFP</button>
+    </div>
+  </div></header>
+<div class="top"><div class="wrap">
+  <div id="progress">
+    <div class="chips" id="chips"></div>
+    <div id="status"><span id="stext"></span><span id="ttotal" class="tm"></span><label><input type="checkbox" id="follow" checked> <span id="ftxt">Follow progress</span></label>
+      <button id="cont" style="display:none;padding:4px 14px">Continue this job</button></div>
+    <div id="redobox"><span class="note">Run one step again:</span>
+      <select id="redostage" aria-label="Step to run again"></select>
+      <button id="redobtn" class="ghost" type="button">Redo this step</button>
+      <label id="replanl" title="Rebuild which requirement goes under which heading before writing"><input type="checkbox" id="replan"> <span>Re-plan placements</span></label>
+    </div>
+    <div id="err"><span id="errtext"></span><button id="retry">Retry</button></div>
+    <div id="done"></div>
+  </div>
+</div></div>
+
+<div class="wrap">
+  <section id="upload">
+    <p><a href="/stage1/">&larr; Upload and evaluate a new RFP in Stage 1</a></p>
+    <p class="note">Only RFPs that pass the Stage 1 evaluation can continue here.</p>
+    <!-- Inert placeholders: script.js may still look up these ids. Delete once it no longer does. -->
+    <div hidden><span id="drop"></span><input type="hidden" id="file"><span id="fname"></span><button type="button" id="go" disabled></button></div>
+  </section>
+
+  <div class="legend" id="legend" style="display:none">
+    <span><i style="background:var(--line)"></i>Approved SCS text (word for word)</span>
+    <span><i style="background:var(--acc)"></i>Generated from the RFP</span>
+    <span><i style="background:var(--badbg);outline:1px solid var(--bad)"></i>Red = change to your value</span>
+  </div>
+  <div id="doc"></div>
+</div>
+
+<aside id="side" aria-label="Proposal headings"><div class="sh">Headings</div><div id="sidelist"></div></aside>
+<button id="sidetoggle" type="button">Headings</button>
+
+<script>
+// Under a prefix such as /stage2/, send root-relative URLs ("/jobs/...") to that prefix.
+(() => {
+  const base = location.pathname.replace(/\/[^/]*$/, "");
+  if (!base) return;
+  const fix = (u) => typeof u === "string" && /^\/(?!\/|stage[12](\/|$))/.test(u) ? base + u : u;
+  const realFetch = window.fetch;
+  window.fetch = (u, o) => realFetch(fix(u), o);
+  const realOpen = XMLHttpRequest.prototype.open;
+  XMLHttpRequest.prototype.open = function (m, u, ...rest) { return realOpen.call(this, m, fix(u), ...rest); };
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest?.("a[href]");
+    if (a) a.setAttribute("href", fix(a.getAttribute("href")));
+  }, true);
+})();
+</script>
+<script src="script.js"></script>
+</body>
+</html>

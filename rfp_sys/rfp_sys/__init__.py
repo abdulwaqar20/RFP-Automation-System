@@ -1,0 +1,1 @@
+"""RFP -> technical proposal generator."""

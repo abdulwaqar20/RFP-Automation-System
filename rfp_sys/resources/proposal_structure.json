@@ -1,0 +1,1008 @@
+{
+ "version": 2,
+ "vendor_name": "SCS",
+ "vendor_short": "SCS",
+ "client_short": "{client}",
+ "sections": [
+  {
+   "id": "1",
+   "title": "Understanding of Requirements",
+   "subsections": [
+    {
+     "id": "1.1",
+     "title": "Understanding & Introduction",
+     "context_only": true,
+     "purpose": "Show that the vendor understands the client, the background of the project and its objectives, in the manner of an executive introduction.",
+     "query": "background objectives introduction of the project and the procuring agency",
+     "style": "narrative",
+     "queries": [
+      "background of the procuring agency, its mandate and objectives",
+      "introduction and purpose of the project, funding and reference number",
+      "stakeholders, users and departments affected",
+      "hosting, deployment, integration and AI capabilities expected",
+      "vision, benefits and expected outcomes of the system"
+     ],
+     "outline": [
+      "Who the client is: its full name, its place in government, its mandate and the programmes or services it runs.",
+      "The business functions or operations the project concerns, naming the departments, wings, sections and offices exactly as the RFP names them. Never merge, rename or invent a name.",
+      "Why the present way of working is a problem, only as far as the RFP says it: scale, spread of offices and partners, manual or separate systems, compliance duties, language needs.",
+      "What the client intends to procure: the name of the system, the RFP reference number and the funding or financial year if the RFP gives them, and any national policy or strategy the project is aligned with, each stated in the RFP's own wording (use \"in alignment with\" or \"guided by\" as the RFP does, never \"under\" a policy it only aligns with).",
+      "The vision for the system (beyond digitising existing workflows) and the stakeholder groups it serves. Name only the groups the RFP lists, once; do not repeat the list in a later paragraph.",
+      "The technology and deployment the RFP expects, stated once: the primary hosting site and, separately, the disaster-recovery site; integrations with the named systems and any middleware; AI and analytics capabilities including explainability; security and data-residency rules, all only as the RFP states them.",
+      "Customer-facing and governance aspects: the channels the RFP commits to, data migration of existing records, audit trails, accountability and who keeps the final decision. A channel or feature the RFP says \"may be considered\" is mentioned in one closing sentence at most, and only as such.",
+      "Closing: the outcomes the project contributes to, in the client's own terms."
+     ],
+     "heading_pattern": "general scope|overview|background|introduction|about|objectives?|purpose|vision|mission|description of the modules|project description|terms of reference|statement of work",
+     "semantic_target": false,
+     "rules": [
+      "Every sentence must restate something the excerpts say. Add no background, history, praise or scene-setting from general knowledge.",
+      "Copy every organisation, department, wing, section, system, law and policy name exactly as the excerpts write it, with every word. Never shorten, translate, merge or replace one with a similar name.",
+      "Name an organisation, regulator, partner or product only if the excerpts name it.",
+      "Do not state a number, date, volume or target the excerpts do not give.",
+      "Describe hosting and delivery exactly as the excerpts word them, and say it once. Do not add 'cloud', 'on-premise' or 'hybrid' unless the excerpts use that word.",
+      "If the excerpts give two different delivery or hosting statements, write each in the RFP's own words and add [VENDOR TO CONFIRM: delivery model]. Do not reconcile them.",
+      "A feature or channel the excerpts call optional or 'may be considered' is not committed scope. Mention it once as optional, or leave it out.",
+      "Keep each capability in the context the excerpts give it. Do not present a feature of one module as a general platform feature.",
+      "Do not describe how users are served, or what they can do, beyond what the excerpts list.",
+      "State each fact once. Do not repeat a name list, reference number, funding year or hosting statement in a later paragraph.",
+      "Leave out security, authentication, logging and data-export detail unless this subsection is about it. It belongs in the security sections.",
+      "Use the excerpts' verbs: 'must support' stays 'must support', not 'ensures'. Use no marketing words such as flagship, robust, leading, seamless or enterprise-grade."
+     ],
+     "exact_facts": [
+      {
+       "pattern": "\\b(?:reference|ref\\.?)(?: of| no\\.?| number)?\\W{0,4}[A-Z]{0,3}\\d{4,}"
+      },
+      {
+       "pattern": "\\b(?:FY|fiscal year|financial year)\\W{0,3}\\d{4}"
+      },
+      {
+       "pattern": "\\b(?:in alignment with|aligned with|in line with|guided by)\\b[^.]{0,80}\\b(?:policy|strategy|vision|agenda)\\b"
+      },
+      {
+       "pattern": "\\bdata cent(?:er|re)\\b[^.]{0,80}disaster[- ]recovery|disaster[- ]recovery\\b[^.]{0,80}\\bdata cent(?:er|re)\\b"
+      }
+     ],
+     "checks": [
+      {
+       "name": "optional_as_committed",
+       "pattern": "\\b(?:call[- ]cent(?:er|re)s?|social media|whatsapp|ivr|chat ?bots?)\\b",
+       "unless": "may be considered|may also be considered|could be considered|optional|if required"
+      },
+      {
+       "name": "policy_misworded",
+       "pattern": "\\b(?:operat\\w+|governed|bound|regulated)\\s+(?:under|by)\\b[^.]{0,40}\\b(?:policy|strategy)\\b"
+      },
+      {
+       "name": "hosting_plural",
+       "pattern": "\\b(?:hosted|deployed|installed)\\b[^.]{0,60}\\bdata cent(?:er|re)s\\b",
+       "unless": "primary|disaster|recovery"
+      },
+      {
+       "name": "dr_as_host",
+       "pattern": "\\b(?:host\\w*|primary)\\b[^.]{0,60}\\b(?:disaster[- ]recovery|DR)\\s+(?:site|centre|center)\\b",
+       "unless": "support|backup|failover|recover(?:y)? at|and (?:the )?disaster"
+      },
+      {
+       "name": "unsupported_flourish",
+       "pattern": "\\b(?:flagship|journey|landscape|backbone|enterprise-grade|leading|on-?premise|fiscal|mobili[sz]\\w+)\\b"
+      }
+     ]
+    },
+    {
+     "id": "1.2",
+     "title": "Stakeholder Needs and Scope of Work",
+     "context_only": true,
+     "purpose": "Summarise who the stakeholders are, what each group needs and what is in scope, written as a narrative of needs and scope.",
+     "query": "scope of work stakeholders users departments needs",
+     "style": "narrative",
+     "queries": [
+      "scope of work of the project and the activities the vendor must perform",
+      "stakeholders, user groups and departments and what each group needs",
+      "description of each functional module and the capabilities it must provide",
+      "installation, customisation, data migration, testing, user acceptance, training, change management, on-site support and governance",
+      "capabilities that apply across all modules: language, AI, analytics, dashboards, explainability"
+     ],
+     "outline": [
+      "One overall statement of the primary need of the key stakeholders, using only needs the excerpts state.",
+      "One paragraph for each functional module or user group the excerpts describe, naming the specific capabilities the RFP asks for. Cover every module the excerpts describe. Begin each paragraph differently (for example \"Stakeholders require ...\", \"A critical requirement is ...\", or the module's own name). Name only the channels and capabilities the excerpts commit to; mention an optional one once, as optional.",
+      "Capabilities that apply across all modules (for example languages, AI services, analytics and dashboards), as the RFP states them. Give security, hosting and infrastructure detail at most one sentence; it is covered in later sections.",
+      "The scope of work: only the activities the excerpts list (for example installation, customisation, data migration, testing, training, change management, support, governance), each as its own item and in the RFP's own terms. State each hosting site or deployment fact once."
+     ],
+     "rules": [
+      "Use only what the excerpts state. Add no background, history, praise or filler, no closing sentence about compliance, security or transparency the excerpts do not state for that item, and no number, date, target, organisation, policy or standard the excerpts do not name.",
+      "Add no cause-and-effect link ('ensuring', 'so that', 'which enables') the excerpts do not state. Keep distinct listed items distinct: do not merge two of them (for example training and testing) into one.",
+      "Copy every organisation, department, module, system, law and policy name exactly as the excerpts write it, with every word. Never shorten, merge, translate or replace one with a similar name.",
+      "Keep the source's meaning, strength and owner. 'Should' stays 'should', 'linked to' does not become 'aligned with', and who does an action (client, vendor, third party) does not change.",
+      "Keep each capability with the module or group the excerpts give it. A requirement for the whole solution is not one module's feature.",
+      "Describe hosting and delivery exactly as excerpts word them, and say it once. Add no 'cloud', 'on-premise' or 'hybrid' unless the excerpts do. A disaster-recovery site is not a data center, and never place a data center in a city the excerpts do not give.",
+      "If the excerpts contradict each other on a point, give each statement in the source's words and add [VENDOR TO CONFIRM: <the point>]. Do not reconcile them.",
+      "A feature excerpts call optional, a 'further enhancement', 'where available' or 'may be considered' is not committed scope, and neither is anything attached only to it. Mention it once as optional, or leave it out.",
+      "Each paragraph must add a fact not stated earlier. State each name, reference number, date and site once, and do not repeat the mandate or policy already given in an earlier subsection.",
+      "Write connected prose, not one 'must' sentence per requirement. Leave out detail that belongs to another part of the proposal. Do not leave out a module or scope activity the excerpts describe."
+     ],
+     "exact_facts": [
+      {
+       "pattern": "\\bdata cent(?:er|re)\\b[^.]{0,80}disaster[- ]recovery|disaster[- ]recovery\\b[^.]{0,80}\\bdata cent(?:er|re)\\b"
+      }
+     ],
+     "checks": [
+      {
+       "name": "hosting_plural",
+       "pattern": "\\b(?:deploy\\w*|hosted|installed)\\b[^.]{0,60}\\bdata cent(?:er|re)s\\b",
+       "unless": "primary"
+      },
+      {
+       "name": "dr_as_host",
+       "pattern": "\\b(?:host\\w*|primary)\\b[^.]{0,60}\\b(?:disaster[- ]recovery|DR)\\s+(?:site|centre|center)\\b",
+       "unless": "support|backup|failover|recover(?:y)? at|and (?:the )?disaster"
+      },
+      {
+       "name": "dc_in_two_cities",
+       "pattern": "\\bdata cent(?:er|re)s?\\b[^.]{0,40}\\bin\\s+[A-Z][a-z]+\\s+and\\s+[A-Z][a-z]+"
+      },
+      {
+       "name": "delivery_model_review",
+       "pattern": "\\b(?:SaaS|SAAS|Solution as a Service)\\b"
+      },
+      {
+       "name": "closing_filler",
+       "pattern": "^(?:This|These|It)\\s+(?:will|would)\\s+(?:ensure|enable|allow|help)\\b"
+      }
+     ],
+     "heading_pattern": "general scope|scope of work|description of the modules|stakeholders?|statement of work|terms of reference|deliverables|installation|migration|training|support",
+     "digest_from": [
+      "1.4"
+     ],
+     "module_from_path": 1,
+     "module_names": {
+      "General Scope of Work": "Common Platform Capabilities"
+     },
+     "evidence_chars": 9500,
+     "semantic_target": false
+    },
+    {
+     "id": "1.3",
+     "title": "Proposed Solution & Methodology",
+     "context_only": true,
+     "purpose": "Describe at a high level the proposed solution, delivery approach, support/SLA model, and implementation methodology.",
+     "query": "proposed solution methodology approach overview support maintenance SLA training"
+    },
+    {
+     "id": "1.4",
+     "module_names": {"special conditions": "Security, Operations and Reporting", "brief description": "General Requirements"},
+     "title": "Specification of the Proposed Solution",
+     "purpose": "Specify the functional modules and capabilities of the proposed solution as the RFP defines them: for each module, what it provides, who uses it and what it does.",
+     "query": "functional modules features capabilities users workflows specification of the proposed system",
+     "style": "modules",
+     "instruction": "Write the functional specification of the proposed solution module by module, in the order the RFP lists its modules. Use the module named for the batch; if none is named, use the modules exactly as the RFP lists them. Never create a sub-module of your own, and never turn a sub-feature (reports, dashboards, device management, bulk updating, notifications, user management and the like) into a module: describe it inside the paragraphs of the module it belongs to. For each module: one overview paragraph saying what the module is for, who uses it and what it manages, in the RFP's own terms; then its module-specific capabilities in connected prose (2 to 4 short paragraphs at most), each capability stated once in the whole subsection. Capabilities that every module shares (user and role management, password policy, audit log, notifications, the public web front end, interface branding) are written once, under the common-capabilities heading, and never again under a module. Where the RFP lists parallel capabilities (report types, user actions, channels), write one short lead-in sentence ending with a colon followed by the list. Describe what the module does; add no benefit or quality claim and no trailing ', ensuring ...' or ', enabling ...' clause. Use the RFP's own names and numbers (sites, users, departments, systems) exactly as stated and only under the module they belong to. A feature the RFP calls optional, a future enhancement or 'may be considered' is mentioned at most once, in one sentence that says it is optional, never as committed. Functional capabilities only: no hosting, disaster recovery, security controls, data migration, support, training, architecture or commercial terms, because other sections answer those. Do not add any feature, system, number or standard that the RFP does not state. Every paragraph must state a concrete capability.",
+     "module_from_path": 1,
+     "checks": [
+      {
+       "name": "closing_filler",
+       "pattern": "(?:^|(?<=[.!?]\\s))(?:This|These|Such)(?:\\s+\\w+){0,2}\\s+(?:will|would)\\s+(?:ensure|enable|allow|help)\\b",
+       "drop": true
+      },
+      {
+       "name": "out_of_scope",
+       "pattern": "\\b(?:SLA|disaster recovery|failover|24/7|multi-factor|LDAP|Active Directory|staff (?:is|are) trained)\\b",
+       "drop": true
+      },
+      {
+       "name": "sbd_boilerplate",
+       "pattern": "\\b(?:Procuring agency|the Goods|spare parts|country of origin|source countries)\\b",
+       "drop": true
+      },
+      {
+       "name": "equipment_lot_text",
+       "pattern": "\\b(?:PPM|lumens|\\d+\\s+(?:desktop computers?|laptops?|printers?)|UPS (?:of )?\\d)\\b",
+       "drop": true
+      },
+      {
+       "name": "support_and_dr_text",
+       "pattern": "\\b(?:project life|additional one year|warranty period|in the event of a disaster|DR site|knowledge[- ]based|support cent(?:er|re))\\b",
+       "drop": true
+      },
+      {
+       "name": "sub_feature_as_heading",
+       "pattern": "^\\s*(?:module:\\s*)?(?:Design of|Data (?:Security|Storage|Migration)|Future Enhancements|Disaster Recovery)\\b",
+       "drop": true
+      }
+     ],
+     "tidy_modules": true,
+     "common_name": "Common Platform Capabilities",
+     "module_last": [
+      "Common Platform Capabilities"
+     ],
+     "dedupe": {
+      "jaccard": 0.5,
+      "contain": 0.7
+     },
+     "strip_marketing": true,
+     "strip_result_clauses": true,
+     "no_empty_placeholder": true,
+     "move_out": [
+      {
+       "name": "disaster recovery and backup",
+       "pattern": "disaster[- ]recovery|\\bDR site\\b|failover|Backup, DR|backup frequency",
+       "to": "4.1"
+      },
+      {
+       "name": "data security and confidentiality",
+       "pattern": "\\bData Security\\b|encryption|key management|vulnerability scanning|penetration testing|Non-Disclosure|\\bNDA\\b|\\bHTTPS\\b",
+       "to": "5.3"
+      },
+      {
+       "name": "data migration",
+       "pattern": "data migration|migration plan|data ownership|portability",
+       "to": "1.3"
+      },
+      {
+       "name": "support and handover",
+       "pattern": "project life|additional one year|knowledge[- ]based|support cent(?:er|re)|Troubleshoot|help ?desk|Support and Maintenance SLAs",
+       "to": "1.3"
+      },
+      {
+       "name": "technical architecture and standards",
+       "pattern": "Technical Architecture|Service-Oriented Architecture|\\bmicroservices\\b|API-first",
+       "to": "4.2"
+      },
+      {
+       "name": "AI and future enhancements",
+       "pattern": "Future Enhancements|AI-based|augmented reality|virtual reality|artificial intelligence",
+       "to": "4.8"
+      }
+     ],
+     "assemble_dedupe": {
+      "jaccard": 0.45,
+      "contain": 0.65
+     }
+    },
+    {
+     "id": "1.5",
+     "title": "Scalability",
+     "purpose": "Explain how the solution scales with users, transactions, data volume and new departments or services.",
+     "query": "scalability growth capacity number of users concurrent transactions data volume",
+     "instruction": "The approved text covers general scalability. Write only what is specific to this RFP: scalability of application servers, databases, portals, or any AI/analytics workloads, expected user numbers, transaction rates, or data volumes the RFP gives, load balancing and high availability across sites. Where a user number, transaction rate, or volume is not given write [VENDOR TO CONFIRM: ...]."
+    }
+   ]
+  },
+  {
+   "id": "2",
+   "title": "Proposed Design Samples",
+   "manual": true,
+   "subsections": []
+  },
+  {
+   "id": "3",
+   "title": "Project Management Approach & Methodology",
+   "subsections": [
+    {
+     "id": "3.1",
+     "title": "Project Management and Utilizing Industry Standards",
+     "purpose": "Project governance and the industry standards used to manage the project.",
+     "query": "project management governance standards reporting",
+     "context_only": true
+    },
+    {
+     "id": "3.2",
+     "title": "Project Management Approach - Agile",
+     "purpose": "How an agile approach is applied to this project.",
+     "query": "agile iterative delivery sprints",
+     "context_only": true
+    },
+    {
+     "id": "3.3",
+     "title": "The Agile Team",
+     "purpose": "Roles in the delivery team and what each is responsible for (no names or headcounts).",
+     "query": "project team roles resources staff",
+     "context_only": true
+    },
+    {
+     "id": "3.4",
+     "title": "Project Management Methodology - Scrum",
+     "purpose": "Scrum ceremonies, artefacts and how the client takes part.",
+     "query": "scrum sprint planning review backlog",
+     "context_only": true
+    },
+    {
+     "id": "3.5",
+     "title": "Project Management Review",
+     "purpose": "Progress reviews, reporting and escalation with the client.",
+     "query": "progress review reporting meetings escalation",
+     "context_only": true
+    },
+    {
+     "id": "3.6",
+     "one_call": true,
+     "strip_ungrounded": [",?\\s*(?:starting|counted|beginning|commencing)\\s+(?:from|on|upon)\\s+(?:the\\s+)?(?:date\\s+of\\s+|issuance\\s+of\\s+(?:the\\s+|a\\s+)?)?(contract signing|purchase order|contract award|signing of the contract)(?:,?\\s*as specified in the RFP)?"],
+     "title": "Project Timelines & Deliverables",
+     "purpose": "Delivery period, delivery location, phases, milestones, deliverables and the work plan that the RFP requires for the software modules.",
+     "query": "delivery schedule days after purchase order work plan deliverables SRS deployment rollback change management handover timeline",
+     "context_only": true,
+     "instruction": "Set out the implementation timeline exactly as the RFP states it, in this order, one short paragraph each (a list where the RFP lists items): (1) the delivery period of the software modules, stated ONCE, counted from the event the RFP names (if it names no starting event, give the period without one), the modules it applies to (name each module once, as the RFP's schedule of requirements lists it) and the delivery location the schedule names; (2) the phases of the work plan with their activities and deliverables (for example finalising the Software Requirements Specification with the client's analyst, development, testing, deployment) and the durations the RFP gives; every duration must fit inside the delivery period and where the RFP gives no duration write [VENDOR TO CONFIRM: proposed duration of <phase>]; if the RFP requires a work plan with the proposal, present it as a list of phase, deliverable and duration; (3) the deliverables the RFP names as handed over at the end (for example source code, documentation, deployment-to-production plan and rollback strategy, change management plan, monitoring dashboards, backup and recovery playbooks), each named once. Describe only the software modules and services of this proposal: never the supply of computers, printers, laptops, furniture or other equipment lots, even if the RFP also lists them, and never their sample, delivery-note or inspection rules. Do not state payment, price, penalty or any commercial term, and do not state that scope changes carry no financial impact. Do not describe functional scope (1.4), architecture (4.1), security, browsers, branding, availability or SLA, a support centre, the 24/7 availability of any module, access periods after the project, maintenance or training (1.3, 1.4, 4.13). Use only what the RFP states: do not invent phases, deliverables, durations or a support period, and never write that something 'will be determined'.",
+     "checks": [
+      {
+       "name": "equipment_lot_in_timeline",
+       "pattern": "\\b(?:desktop computers?|laptops?|printers?|PPM|lumens|UPS|samples?)\\b",
+       "drop": true
+      },
+      {
+       "name": "non_timeline_content",
+       "pattern": "\\b(?:24/7|SLA|browsers?|support cent(?:er|re)|brand(?:ing)? guidelines|training|HTTPS|Non-Disclosure|NDA|project life|additional one year)\\b",
+       "drop": true
+      },
+      {
+       "name": "commercial_in_timeline",
+       "pattern": "\\b(?:financial impact|liquidated damages|penalt\\w+|payment)\\b",
+       "drop": true
+      }
+     ],
+     "exact_facts": [
+      {
+       "pattern": "\\b(?:delivery|delivered|completed)\\b[^.]{0,120}\\b\\d+\\s*(?:days|weeks|months)\\b[^.]{0,80}"
+      },
+      {
+       "pattern": "\\bwork plan\\b[^.]{0,160}"
+      }
+     ],
+     "move_out": [
+      {
+       "name": "support and availability, not a timeline",
+       "pattern": "project life|additional one year|maintenance and technical support|24/7|24x7|knowledge[- ]based|support cent(?:er|re)|\\bFAQs?\\b",
+       "to": "1.3"
+      },
+      {
+       "name": "security, not a timeline",
+       "pattern": "\\bHTTPS\\b|Non-Disclosure|\\bNDA\\b|encrypt|\\bdata security\\b|secure user login",
+       "to": "5.3"
+      },
+      {
+       "name": "interface and branding, not a timeline",
+       "pattern": "intuitive|visually appealing|brand(?:ing)? guidelines|smart devices|modern browsers|colou?r themes",
+       "to": "1.4"
+      }
+     ],
+     "dedupe": {
+      "jaccard": 0.5,
+      "contain": 0.7
+     },
+     "strip_marketing": true,
+     "strip_result_clauses": true,
+     "no_empty_placeholder": true,
+     "quote_requirements": {
+      "intro": "SCS will follow the timeline, milestones and key deliverables set in the RFP:",
+      "pattern": "\\bmonths?\\s*\\d{1,2}\\b|\\b(?:\\d{1,2}|three|six|nine|twelve|eighteen|twenty[- ]four)[- ]months?\\b|\\bwithin\\s+\\d+\\s+(?:days|weeks)\\s+(?:of|from|after)\\b",
+      "exclude": "\\b(?:SPHF will|the client will|arrange|approve ai|bid\\w*|credit|fees?|payments?|lump sum|to be filled|penalt\\w+|warranty|experience|insurance|validity|password|appellate|appeals?|price adjustment|financial statements?|invoic\\w+|references?|supporting documents?|certificates?|contract agreement|risk|delay|critical path|completion of the|depends on)\\b|^\\d+\\s*-",
+      "with_rows": {
+       "instruction": "The milestones, months and durations are already listed above your text, copied from the RFP: never restate any of them and give no date, month or duration. Write at most two short paragraphs naming the deliverables the RFP says are handed over to the client (for example source code, documentation, runbooks, knowledge transfer), each once. Do not state payment, price, penalty or any commercial term. Use only what the RFP states. No benefit or quality claims.",
+       "checks": [
+        {
+         "name": "restated_duration",
+         "drop": true,
+         "pattern": "\\bmonths?\\s*\\d|\\b(?:\\d+|one|two|three|six|twelve)[- ](?:days?|weeks?|months?)\\b"
+        },
+        {
+         "name": "commercial_in_timeline",
+         "drop": true,
+         "pattern": "\\b(?:financial impact|liquidated damages|penalt\\w+|payment)\\b"
+        }
+       ],
+       "one_call": true
+      },
+      "exclude_path": "Instructions to Bidders|General Conditions of Contract|Eligibility Criteria|Evaluation Criteria|Bid(?:ding)? Form|Contract Form|Securing|Guarantee Form|Financial (?:Situation|data|Proposal)|Average Annual|Similar (?:Nature )?Contracts|Litigation|Contract Commitments|Integrity Pact"
+     },
+     "per_phase": {
+      "scope_items": 28,
+      "instruction": "Write only about Phase {phase} of the project, in 3 or 4 paragraphs, in this order: (1) what the phase delivers and its period; (2) the work done in the phase, grouped by theme; (3) its milestones and the deliverables due at each, with the month the RFP gives; (4) how the phase is accepted and handed over, only if the RFP says. Use only the months, durations and deliverables listed below and never move one from another phase. State each fact once. No payment, price or penalty terms. No benefit or quality claims. If there is nothing for point 4, write 3 paragraphs.",
+      "checks": [
+       {
+        "name": "commercial_in_timeline",
+        "drop": true,
+        "pattern": "\\b(?:financial impact|liquidated damages|penalt\\w+|payment|invoice)\\b"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "4",
+   "title": "Software Development Approach and Methodology",
+   "subsections": [
+    {
+     "id": "4.1",
+     "require_grounding": ["\\bgRPC\\b", "\\bSOAP\\b", "\\bSAML\\b", "\\bGraphQL\\b", "\\bAES\\b", "\\bTLS 1\\.\\d", "\\bdirectory service", "\\bOpenID\\b", "\\bOpenAPI\\b", "\\bSIEM\\b"],
+     "title": "Application Architecture and Solution",
+     "purpose": "Overall application architecture (layers and main modules) and the deployment topology the RFP requires.",
+     "query": "application architecture layers modules deployment primary site disaster recovery high availability",
+     "instruction": "Write one cohesive, non-repetitive section in two parts, each part ONCE however many requirements are given: (1) Application layers (presentation, API/integration, business logic, data) and how the RFP's functional modules sit on them, stated once without repeating functional module details from 1.4. (2) Deployment topology exactly as the RFP states it: primary hosting site, disaster-recovery site, high availability, load balancing, and automatic failover (only where the RFP asks for it). If the RFP states two conflicting delivery or hosting models (for example, both client data-center hosting and SaaS), report both in the RFP's wording and add [VENDOR TO CONFIRM: delivery model] once; never reconcile them. Recovery objectives (RTO and RPO): if the facts or excerpts give a value, state exactly that value and write no placeholder; otherwise state that the vendor will define them and write [VENDOR TO CONFIRM: proposed RTO] and [VENDOR TO CONFIRM: proposed RPO] once. Do not include support, SLAs, training, or security feature lists (covered in 1.3, 4.5, and 5). Name a product, framework, algorithm, protocol, standard, or technique only if the RFP names it.",
+     "context_only": true,
+     "one_call": true,
+     "exact_facts": [
+      {
+       "pattern": "recovery point objective|recovery time objective|\\bRPO\\b[^.]{0,80}\\d+\\s*(?:hour|minute)|\\bRTO\\b[^.]{0,80}\\d+\\s*(?:hour|minute)"
+      }
+     ]
+    },
+    {
+     "id": "4.2",
+     "require_grounding": ["\\bgRPC\\b", "\\bSOAP\\b", "\\bSAML\\b", "\\bGraphQL\\b", "\\bAES\\b", "\\bTLS 1\\.\\d", "\\bdirectory service", "\\bOpenID\\b", "\\bOpenAPI\\b", "\\bSIEM\\b"],
+     "title": "Microservices Architecture",
+     "purpose": "Modular, service-based design, containers and deployment units.",
+     "query": "microservices modular containers services deployment",
+     "instruction": "Describe how the solution is split into independently deployable services that map to the modules the RFP defines, how services communicate, and how each is scaled and updated on its own. Write about what the RFP requires; do not list generic benefits. Name a product, framework, algorithm, protocol, standard or technique (for example hashing, checksums, edge computing, a cloud service) only if the RFP names it. ",
+     "needs_mention": {
+      "pattern": "micro-?services?|containers?|docker|kubernetes|service[- ]based|modular",
+      "not_specified": "The RFP does not require a microservices-based architecture. [VENDOR TO CONFIRM: whether a microservices or modular service-based design is proposed for this solution.]"
+     },
+     "context_only": true
+    },
+    {
+     "id": "4.3",
+     "require_grounding": ["\\bgRPC\\b", "\\bSOAP\\b", "\\bSAML\\b", "\\bGraphQL\\b", "\\bAES\\b", "\\bTLS 1\\.\\d", "\\bdirectory service", "\\bOpenID\\b", "\\bOpenAPI\\b", "\\bSIEM\\b"],
+     "title": "Security and System Architecture",
+     "purpose": "How security is built into the system architecture.",
+     "query": "security architecture network zones authentication authorisation access control audit",
+     "instruction": "Describe where security sits in the architecture: separation of layers and network zones, the API or gateway layer, how users are authenticated and authorised (use the directory, multi-factor and role requirements the RFP states), audit logging of user and system actions, and data location and ownership as the RFP states. Cover only controls the RFP requires. List of security features and their operation belongs to 4.5, so do not repeat it here. Name a product, framework, algorithm, protocol, standard or technique (for example hashing, checksums, edge computing, a cloud service) only if the RFP names it. ",
+     "context_only": true
+    },
+    {
+     "id": "4.4",
+     "require_grounding": ["\\bgRPC\\b", "\\bSOAP\\b", "\\bSAML\\b", "\\bGraphQL\\b", "\\bAES\\b", "\\bTLS 1\\.\\d", "\\bdirectory service", "\\bOpenID\\b", "\\bOpenAPI\\b", "\\bSIEM\\b"],
+     "title": "Ability to Integrate with 3rd Party",
+     "purpose": "Integration approach: APIs, standards, data exchange with external systems.",
+     "query": "integration third party API interface data exchange middleware",
+     "instruction": "Name the systems the RFP requires integration with, using the RFP's own names, and for each group the RFP names (for example internal systems, external partner systems, devices, messaging channels; leave out any group the RFP does not mention) say what data is exchanged and whether it is real time or batch, if the RFP says. Describe the integration approach: APIs, an integration or middleware layer where direct access is not available, and how later integrations are added. Do not describe how modules are configured (4.12). Name a product, framework, algorithm, protocol, standard or technique (for example hashing, checksums, edge computing, a cloud service) only if the RFP names it. Write at most four paragraphs. Describe each integration once. State only what is connected, what data is exchanged and how; do not explain benefits or say how this meets the RFP. ",
+     "context_only": true,
+     "tidy_modules": true,
+     "dedupe": {
+      "jaccard": 0.5,
+      "contain": 0.7
+     },
+     "strip_marketing": true,
+     "strip_result_clauses": true,
+     "no_empty_placeholder": true,
+     "checks": [
+      {
+       "name": "self_praise",
+       "pattern": "^This\\s+(?:approach|integration|will be achieved|design)\\b",
+       "drop": true
+      }
+     ]
+    },
+    {
+     "id": "4.5",
+     "require_grounding": ["\\bgRPC\\b", "\\bSOAP\\b", "\\bSAML\\b", "\\bGraphQL\\b", "\\bAES\\b", "\\bTLS 1\\.\\d", "\\bdirectory service", "\\bOpenID\\b", "\\bOpenAPI\\b", "\\bSIEM\\b"],
+     "title": "Platform Performance and Security Features",
+     "purpose": "Performance and security features of the platform.",
+     "query": "platform performance security features encryption audit access control",
+     "instruction": "Cover the security features the RFP requires (access control and roles, authentication, encryption, audit trails, data protection and ownership, security testing and patching) and, in one paragraph, the platform features that support performance and scalability. Performance targets and tuning are answered in 4.13 and the security architecture in 4.3, so do not repeat them. Write nothing about a feature the RFP does not mention. Name a product, framework, algorithm, protocol, standard or technique (for example hashing, checksums, edge computing, a cloud service) only if the RFP names it. ",
+     "context_only": true
+    },
+    {
+     "id": "4.6",
+     "title": "Design & Development",
+     "purpose": "Design, development, testing and release practices.",
+     "query": "design development testing quality user acceptance release environments",
+     "instruction": "Describe how the solution is developed and released: development and test environments, version control and code review as practices, the test levels the RFP requires (for example unit, integration, security, performance, user acceptance), defect handling and release to production. Do not list the technology stack (4.7), project tracking tools (4.9), design approach (4.11) or documentation (4.14). Name a product, framework, algorithm, protocol, standard or technique (for example hashing, checksums, edge computing, a cloud service) only if the RFP names it. ",
+     "context_only": true
+    },
+    {
+     "id": "4.7",
+     "rfp_stack": {"Front end": ["React", "Next.js", "Angular", "Vue.js"], "Back end": ["Node.js", "Express.js", "Laravel", "WordPress", "Django", ".NET", "Spring Boot", "PHP"], "Database": ["PostgreSQL", "MySQL", "MariaDB", "MongoDB", "SQL Server", "Oracle Database"]},
+     "strip_ungrounded": [",?\\s*with no (native or mobile application)\\s+(?:being\\s+)?(?:required|needed)"],
+     "title": "Technology Stack – Web Based Application",
+     "purpose": "Technology stack of the application: the technologies SCS has approved, and the mobile and integration requirements the RFP states.",
+     "query": "technology stack web-based browser database open source licence hosting offline access devices",
+     "instruction": "Start from the RFP: the first paragraph states the technology conditions the requirements and excerpts set (how users access the system, supported devices and browsers, hosting and offline limits, licensing and open-source terms, languages), naming the client and using the RFP's own terms; include only those it states. Then present the technology stack layer by layer, one short paragraph per group of layers and each fact once, tying a layer to an RFP condition where one applies and never contradicting the RFP: (1) front end; (2) back end; (3) database; (4) APIs, authentication and encryption; (5) the layers the RFP itself describes without naming a product: mobile applications and offline use only if the RFP asks for them (if the RFP says no native or mobile application is needed, say just that and nothing else about mobile), and monitoring dashboards only if the RFP lists them as a deliverable. Use only SCS's approved technology listed in the rules for the layers they cover, and the RFP's own words for the rest. Do not write a layer for which neither SCS's approved technology nor the RFP says anything (for example operating system, application server, hosting platform, message queue, container tooling); instead close with one sentence that the remaining software and hardware configuration is settled with the client's analyst or technical focal person when the Software Requirements Specification is finalised, if the RFP says so. Do not describe functional features, user interface and branding, database structures or reports (1.4), AI capabilities (4.8), hosting topology or disaster recovery (4.1), and do not say who uses the dashboards. Name no product, framework, algorithm, protocol or standard other than those in the rules. Never write the words \"approved technology\". Leave out bid-process information such as data rooms, annexes and later verification. No benefit or quality claims.",
+     "context_only": true,
+     "no_placeholders": true,
+     "vendor_facts": [
+      "Front end: React, component-based, with code splitting and lazy loading",
+      "Back end: Node.js with Express.js, using clustering and load balancing",
+      "Database: PostgreSQL, with the pgcrypto extension and encrypted storage volumes",
+      "APIs: RESTful or GraphQL",
+      "Authentication: token-based OAuth 2.0, passwords stored with bcrypt",
+      "Encryption: AES-256 for data on the network, TLS for exchange of data"
+     ],
+     "require_grounding": [
+      "\\bAngular(?:JS)?\\b",
+      "\\bVue(?:\\.js)?\\b",
+      "\\bDjango\\b",
+      "\\bSpring(?: Boot)?\\b",
+      "\\.NET\\b",
+      "\\bLaravel\\b",
+      "\\bPHP\\b",
+      "\\bMySQL\\b",
+      "\\bOracle\\b",
+      "\\bMongoDB\\b",
+      "\\bSQL Server\\b",
+      "\\bRedis\\b",
+      "\\bDocker\\b",
+      "\\bKubernetes\\b",
+      "\\bNginx\\b",
+      "\\bApache\\b",
+      "\\bTomcat\\b",
+      "\\bLinux\\b",
+      "\\bUbuntu\\b",
+      "\\bWindows Server\\b",
+      "\\bAWS\\b",
+      "\\bAzure\\b",
+      "\\bFirebase\\b",
+      "\\bFlutter\\b",
+      "\\bKotlin\\b",
+      "\\bSwift\\b",
+      "\\bReact Native\\b",
+      "\\bJenkins\\b",
+      "\\bGit(?:Hub|Lab)\\b",
+      "\\bSAML\\b",
+      "\\bJWT\\b",
+      "\\bRabbitMQ\\b",
+      "\\bKafka\\b",
+      "\\bElasticsearch\\b"
+     ],
+     "max_paragraphs": 6,
+     "dedupe": {
+      "jaccard": 0.5,
+      "contain": 0.7
+     },
+     "strip_marketing": true,
+     "strip_result_clauses": true,
+     "no_empty_placeholder": true,
+     "tidy_modules": true
+    },
+    {
+     "id": "4.8",
+     "title": "AI/ML Framework & Models",
+     "purpose": "The AI and machine-learning capabilities the RFP itself asks for, and how SCS delivers them.",
+     "query": "artificial intelligence AI-based modules learning analytics virtual reality augmented reality enhancement",
+     "instruction": "Write ONLY the AI or machine-learning capabilities that the requirements and the RFP excerpts state, in the RFP's own wording and under the RFP's own module name, one short paragraph per capability (2 to 4 sentences): what it does and for whom. Add no capability from general knowledge: do not write language or speech processing, document or vision processing, predictive analytics or forecasting, agent assist, knowledge retrieval, recommendation, or any other AI capability unless the excerpts state it. A capability the RFP calls a future enhancement, optional or 'may be considered' is written once, in one sentence that says so, never as committed. Where the RFP only mentions AI in passing, the correct result is two or three short paragraphs; do not pad it. State human-in-the-loop approval, explainability, bias auditing or local data processing only if the excerpts require them, once. Cover every requirement given. Each paragraph stands alone: never begin with 'This data' or 'These models'. Name a framework, model or algorithm only if the RFP names it; otherwise name none and write no placeholder. Do not repeat functional detail already given in 1.4 and refer to 4.1 for hosting instead of repeating site details. No benefit or quality claims.",
+     "context_only": true,
+     "require_grounding": [
+      "natural language",
+      "\\bNLP\\b",
+      "speech",
+      "\\bvoice\\b",
+      "\\bOCR\\b",
+      "computer vision",
+      "image[- ]based",
+      "predictive",
+      "forecast\\w*",
+      "at-risk",
+      "\\bbias\\w*",
+      "fairness",
+      "explainab\\w*",
+      "\\bXAI\\b",
+      "human[- ]in[- ]the[- ]loop",
+      "agent[- ]assist",
+      "knowledge retrieval",
+      "chat ?bots?",
+      "sentiment",
+      "recommendation engine",
+      "TensorFlow",
+      "PyTorch",
+      "scikit-learn",
+      "\\bBERT\\b",
+      "\\bLLMs?\\b",
+      "large language model",
+      "transformer",
+      "multilingual",
+      "\\bUrdu\\b",
+      "local data processing",
+      "machine learning"
+     ],
+     "max_paragraphs": 6,
+     "dedupe": {
+      "jaccard": 0.5,
+      "contain": 0.7
+     },
+     "strip_marketing": true,
+     "strip_result_clauses": true,
+     "no_empty_placeholder": true,
+     "tidy_modules": true,
+     "checks": [
+      {
+       "name": "not_ai",
+       "drop": true,
+       "pattern": "^(?!.*(?:\\bAI\\b|artificial|machine learning|analytics|virtual reality|augmented reality|\\bmodels?\\b|chat ?bot|\\bOCR\\b|\\bHTR\\b|fine-tun|inference|embedding|classif|confidence|summar|recommendation)).+"
+      }
+     ],
+     "no_placeholders": true
+    },
+    {
+     "id": "4.9",
+     "title": "Tools and Techniques for Project Tracking and Monitoring",
+     "purpose": "Tools and techniques to track and monitor progress.",
+     "query": "implementation plan milestones deliverables progress report review meetings approval timeline months",
+     "instruction": "Describe how progress on THIS assignment will be tracked and reported. Start with what the RFP states, in its own terms and naming the client: phases, milestones and their due months, delivery period, required reports, review meetings or committees and who approves; include only what the requirements and excerpts give. State the facts directly: never write a sentence that only lists the kinds of information (such as 'progress is tracked according to the phases and milestones'), and name each month and deliverable or leave the point out. Then add how SCS tracks the work, each practice stated once: (1) planning and tracking: the development backlog and sprint plans, sprint planning, velocity tracking and burndown charts (mention the RFP's delivery period once as the baseline, only if the excerpts give it); (2) the sprint rhythm: daily stand-ups, sprint reviews and retrospectives, and how client stakeholders take part; (3) quality tracking: the defect tracking log and the UAT feedback log; (4) reporting: the monthly, quarterly and annual progress reports and what they cover (task and milestone tracking, schedule adherence, challenges), which draw on the records above. Add no practice beyond those in the rules or the excerpts. Do not repeat a practice in a second paragraph, do not confuse project tracking with production monitoring dashboards (1.4, 4.13), do not describe testing methods (4.6), and name no tool or product. No benefit or quality claims.",
+     "context_only": true,
+     "no_placeholders": true,
+     "vendor_facts": [
+      "Development backlog and sprint plans outline the planned development activities",
+      "Velocity tracking and burndown charts show the team's capacity and progress",
+      "Sprint planning, daily stand-up meetings, sprint reviews and retrospectives are held in each sprint",
+      "A defect tracking log records identified defects, their severity and resolution status",
+      "A UAT feedback log captures user feedback and acceptance decisions",
+      "Progress reports are produced monthly, quarterly and annually"
+     ],
+     "max_paragraphs": 6,
+     "dedupe": {
+      "jaccard": 0.5,
+      "contain": 0.7
+     },
+     "strip_marketing": true,
+     "strip_result_clauses": true,
+     "no_empty_placeholder": true,
+     "tidy_modules": true
+    },
+    {
+     "id": "4.10",
+     "title": "System Analysis Approach",
+     "purpose": "How requirements and the existing system are analysed.",
+     "query": "system analysis requirements gathering study as-is assessment specification",
+     "instruction": "Describe how the vendor analyses the requirements before design: study of the existing processes and systems, requirement analysis with the client's wings or departments, the analysis documents the RFP asks for (for example requirements specification, design document), validation of requirements with the client and approval before design starts. Use the RFP's own names for the departments and systems. Do not describe the design process (4.11) or the testing practice (4.6). Name a product, framework, algorithm, protocol, standard or technique (for example hashing, checksums, edge computing, a cloud service) only if the RFP names it. ",
+     "context_only": true
+    },
+    {
+     "id": "4.11",
+     "title": "Design and System Engineering Design Approach",
+     "purpose": "System engineering and design approach.",
+     "query": "system design engineering approach user interface prototype usability",
+     "instruction": "Describe the design approach: user-centred design of the interfaces, prototypes shown to users, feedback and iteration, and the design requirements the RFP states (for example languages, user groups, dashboards, mobile use). Do not repeat the analysis steps (4.10) or the architecture (4.1). Name a product, framework, algorithm, protocol, standard or technique (for example hashing, checksums, edge computing, a cloud service) only if the RFP names it. ",
+     "context_only": true
+    },
+    {
+     "id": "4.12",
+     "require_grounding": ["\\bmultiple languages\\b", "\\bmultilingual\\b", "\\btranslating\\b", "\\blanguage configuration\\b", "\\bgRPC\\b", "\\bSOAP\\b", "\\bSAML\\b", "\\bGraphQL\\b", "\\bAES\\b", "\\bTLS 1\\.\\d", "\\bdirectory service", "\\bOpenID\\b", "\\bOpenAPI\\b", "\\bSIEM\\b"],
+     "title": "Customization and Integration Capabilities",
+     "purpose": "How the solution is configured and customised to the client's processes.",
+     "query": "customization configuration workflows roles reports forms languages",
+     "instruction": "Describe only the customization the RFP states, using only the items it names among: workflows and approvals, roles and permissions, forms and data fields, reports and dashboards, languages, notifications and thresholds. Leave out an item the RFP does not ask to be configurable, and never promise a visual workflow builder or user-added fields unless the RFP asks for them. Mention integrations only as configuration of existing connections; the integration approach is in 4.4. Name a product, framework, algorithm, protocol, standard or technique (for example hashing, checksums, edge computing, a cloud service) only if the RFP names it. ",
+     "context_only": true
+    },
+    {
+     "id": "4.13",
+     "title": "Platform Performance",
+     "purpose": "Availability, response time, concurrency and other performance targets.",
+     "query": "uptime availability response time concurrent users throughput latency capacity",
+     "instruction": "State a performance target (availability, response time, concurrent users, throughput, latency) only if the RFP gives a number; where the RFP gives only a general statement, quote that statement and write [VENDOR TO CONFIRM: proposed <parameter>]. Then describe how performance is achieved and checked: capacity planning, load and stress testing, monitoring, tuning, and scaling. Hosting, failover and disaster recovery are answered in 4.1; refer to them in one sentence at most and do not repeat them. Name a product, framework, algorithm, protocol, standard or technique (for example hashing, checksums, edge computing, a cloud service) only if the RFP names it. ",
+     "context_only": true,
+     "quote_requirements": {
+      "intro": "SCS will meet the performance and service-level targets set in the RFP:",
+      "pattern": "^(?=.*\\b(?:availability|uptime|response|resolution|to be completed|concurrent|search\\w*|throughput|latency|import capacity|dashboard views|unavailable|impaired|minor issue|recovery (?:point|time))\\b)(?=.*(?:\\d[\\d,.]*\\s*(?:%|per ?cent|seconds?|minutes?|hours?|business days?|files|users|pages)|next scheduled release))",
+      "exclude": "\\b(?:credit|fee|payment|bid\\w*|penalt\\w+|warranty|experience|insurance|correct declines|accuracy|answers|priced|option\\w*|recall|password|appeals?|contract agreement|certificates?)\\b",
+      "with_rows": {
+       "instruction": "The performance and service-level targets are already listed above your text, copied from the RFP: never restate a target and write no number. In at most three short paragraphs say how SCS will meet and check them: capacity planning, load and stress testing, monitoring, tuning and scaling, each once. Leave out failover and disaster recovery (4.1), delivery schedules, quality control of scanning and AI summary accuracy. Name a product or technique only if the RFP names it. No benefit or quality claims, and no placeholder unless the RFP states no target at all.",
+       "checks": [
+        {
+         "name": "restated_target",
+         "drop": true,
+         "pattern": "\\b\\d[\\d,.]*\\s*(?:%|per ?cent|seconds?|minutes?|hours?|business days?)"
+        },
+        {
+         "name": "failover",
+         "drop": true,
+         "pattern": "fail-?over|automated scaling"
+        }
+       ],
+       "one_call": true,
+       "no_placeholders": true,
+       "max_paragraphs": 3
+      },
+      "exclude_path": "Instructions to Bidders|General Conditions of Contract|Eligibility Criteria|Evaluation Criteria|Bid(?:ding)? Form|Contract Form|Securing|Guarantee Form|Financial (?:Situation|data|Proposal)|Average Annual|Similar (?:Nature )?Contracts|Litigation|Contract Commitments|Integrity Pact"
+     }
+    },
+    {
+     "id": "4.14",
+     "title": "Code Documentation Plan",
+     "purpose": "Documentation deliverables: source code, technical and user documentation.",
+     "query": "documentation source code manuals user guide handover training material",
+     "instruction": "Describe the documentation delivered to the client: source-code documentation, technical and architecture documents, API documentation, user and administrator manuals, training material and handover. Name the document types the RFP asks for. Do not name tools.",
+     "context_only": true
+    },
+    {
+     "id": "4.15",
+     "title": "Risk Mitigation Plan",
+     "purpose": "Main project risks and how each is mitigated.",
+     "query": "risk mitigation plan issues assumptions dependencies",
+     "instruction": "Give the main delivery and technical risks that follow from this RFP (for example scope, integrations with the systems it names, data migration, AI accuracy and bias, timelines, hosting and recovery, change management). Write at most six risks, one paragraph of at most 40 words per risk that states the risk and its mitigation, and use only risks the RFP's content supports. Each risk appears once; do not repeat points already made in other subsections. Give no probabilities or numbers the RFP does not contain.",
+     "context_only": true
+    }
+   ]
+  },
+  {
+   "id": "5",
+   "title": "Proposed Security and Compliances",
+   "subsections": [
+    {
+     "id": "5.1",
+     "title": "Secure System Architecture Design",
+     "purpose": "Secure architecture: network segmentation, hosting, resilience.",
+     "query": "secure architecture network segmentation hosting data centre",
+     "context_only": true
+    },
+    {
+     "id": "5.2",
+     "title": "User Authentication",
+     "purpose": "Authentication, authorisation, roles and session handling.",
+     "query": "authentication authorization roles multi-factor single sign-on access control",
+     "context_only": true
+    },
+    {
+     "id": "5.3",
+     "title": "Data Security",
+     "purpose": "Protection of data at rest and in transit, key management, confidentiality.",
+     "query": "data security encryption confidentiality masking",
+     "context_only": true
+    },
+    {
+     "id": "5.4",
+     "title": "Data Integrity",
+     "purpose": "Audit trails, backup, recovery and controls that keep data correct.",
+     "query": "data integrity audit trail backup recovery retention",
+     "context_only": true
+    },
+    {
+     "id": "5.5",
+     "title": "Application Security Standards and Practices",
+     "purpose": "Secure coding, testing and the security standards followed.",
+     "query": "application security standards OWASP vulnerability testing compliance",
+     "context_only": true
+    }
+   ]
+  }
+ ],
+ "routing": [
+    {"name": "instruction about the bid submission itself", "to": "commercial", "pattern": "\\bprovisions\\s+\\w+\\s+in\\s+(?:this\\s+)?annex"},
+    {"name": "bid validity and bid security", "to": "commercial", "pattern": "\\bbids?\\b[^.]{0,20}\\b(?:validity|security)\\b"},
+  {
+   "name": "module description in Technical Specifications annex",
+   "to": "1.4",
+   "path": "Technical Specifications\\s*>\\s*Annexure",
+   "category": [
+    "functional",
+    "context"
+   ]
+  },
+  {
+   "name": "standard bidding-document boilerplate (goods, supplier, procuring agency)",
+   "to": "commercial",
+   "pattern": "\\b(?:Procuring [Aa]gency|the Goods|Goods and (?:related )?services|Suppliers?|Incoterms|DDP|GCC Clause|ITB Clause|Project Agreement|commissions or gratuities)\\b|(?i:\\bspare parts\\b|\\bcountry of origin\\b|\\bsource countries\\b|\\bcatalogue numbers?\\b)",
+   "case_sensitive": true
+  },
+  {
+   "name": "implementation timeline, phases and go-live",
+   "to": "3.6",
+   "pattern": "\\btime period\\b.{0,80}\\b\\d+\\s*(?:days|weeks|months)\\b|\\b(?:(?:twelve|12)[- ]months?|months?\\s+\\d+\\s*(?:–|-|to)\\s*\\d+|go-?live|SRS|FSD|implementation (?:period|timeline|schedule)|phased (?:approach|implementation|delivery|rollout))\\b"
+  },
+  {
+   "name": "247 support",
+   "to": "1.3",
+   "pattern": "24\\s*[x×*/]?\\s*7|247365|help ?desk"
+  },
+  {
+   "name": "support/maintenance category",
+   "to": "1.3",
+   "category": [
+    "support_maintenance"
+   ]
+  },
+  {
+   "name": "performance/SLA category",
+   "to": "4.13",
+   "category": [
+    "performance_sla"
+   ]
+  },
+  {
+   "name": "user activity logging",
+   "to": "5.4",
+   "pattern": "logging of all user activit"
+  },
+  {
+   "name": "commercial and contractual terms",
+   "exclude_path": "Software Requirements > \\d|(?:^|> )(?:\\d+ )?[^>]*(?:Management (?:System|Module)|Management Automation|AI-Enabled)[^>]*$",
+      "to": "commercial",
+   "pattern": "\\b(?:payments?|invoic\\w+|liquidated damages|penalt(?:y|ies)|service credits?|pricing|price schedule|bill of quantit(?:y|ies)|\\bboq\\b|unit rate|taxes|tax(?:ation)?|bid security|bid validity|performance (?:bank )?guarantee|retention money|insurance|arbitration|governing law|termination|force majeure|intellectual property|blacklisting|debarred)\\b"
+  },
+  {
+   "name": "uptime, SLA metrics and speed targets",
+   "to": "4.13",
+   "pattern": "\\b(?:uptime|availability of|response[- ]times?|resolution[- ]times?|concurrent users?|throughput|latency|peak load|transactions? per|\\btps\\b|monthly availability|service level agreement|\\bsla\\b)\\b"
+  },
+  {
+   "name": "training, support and maintenance",
+   "to": "1.3",
+   "pattern": "\\b(?:training|trainers?|train the|warranty|help ?desk|knowledge transfer|post[- ]implementation|technical support|support (?:hours|period|team|services)|\\bamc\\b|annual maintenance|maintenance and support|preventive maintenance|corrective maintenance|change requests?|incident management|incident classification|root-cause analysis|bug fix|resolution of bugs)\\b"
+  },
+  {
+   "name": "authentication and access control",
+   "to": "5.2",
+   "pattern": "\\b(?:authenticat\\w+|authoriz\\w+|authoris\\w+|single sign[- ]on|\\bsso\\b|\\bldap\\b|active directory|multi[- ]factor|\\bmfa\\b|\\b2fa\\b|passwords?|log[- ]?in|role[- ]based|\\brbac\\b|access control|session timeout|privileged access|staff member or user)\\b"
+  },
+  {
+   "name": "data security and encryption",
+   "to": "5.3",
+   "pattern": "\\b(?:encrypt\\w+|data at rest|in transit|\\btls\\b|\\bssl\\b|data masking|key management|data protection|confidential\\w*|data privacy|data residency|sovereignty|pii)\\b"
+  },
+  {
+   "name": "data integrity, audit, backup and recovery",
+   "to": "5.4",
+   "pattern": "\\b(?:integrity|audit (?:trail|log)s?|audit-trail|checksum|tamper\\w*|non-repudiation|back-?ups?|restore|snapshots?|point-in-time recovery|disaster recovery|\\bdr\\b|replication|failover|data retention|retention of|archiv\\w+|rto|rpo|data migration|migrat\\w+|previous and updated values|date and time of the action)\\b"
+  },
+  {
+   "name": "security standards, VAPT and perimeter defense",
+   "to": "5.5",
+   "pattern": "\\b(?:owasp|penetration test\\w*|vulnerabilit\\w+|\\bvapt\\b|secure coding|iso[ /-]?27001|security standards?|hardening|firewall|\\bwaf\\b|ddos|security audit|siem|soc|malware|antivirus|compliance with industry standards)\\b"
+  },
+  {
+   "name": "secure architecture and hosting infrastructure",
+   "to": "5.1",
+   "pattern": "\\b(?:network segmentation|\\bdmz\\b|security architecture|secure architecture|intrusion|intrusion (?:detection|prevention)|data[- ]?cent(?:er|re)s?|on-?prem\\w*|disaster recovery site|tier[- ]?(?:iii|iv|3|4)|managed hosting|virtual machines?|\\bvm[- ]?\\d+|vcpu|public ip|ip address|network connectivity|private link|vpn connectivity|cdn)\\b"
+  },
+  {
+   "name": "integration and APIs",
+   "to": "4.4",
+   "pattern": "\\b(?:integrat\\w+|apis?|third[- ]party|web services?|restful|rest(?=[ /-]*(?:apis?|services?|graphql))|soap|interoperab\\w+|data exchange|sms gateway|email gateway|email api|interfaces? with|payment gateway|core banking|middleware)\\b"
+  },
+  {
+   "name": "AI / ML and analytics",
+   "to": "4.8",
+   "pattern": "\\b(?:AI|ML|OCR|NLP|LLM)\\b|(?i:\\bartificial intelligence\\b|\\bmachine learning\\b|\\bnatural language\\b|\\bchat ?bots?\\b|\\bpredictive\\b|\\brecommendation engine\\b|\\bsemantic search\\b|\\bactionable insights\\b)",
+   "case_sensitive": true
+  },
+  {
+   "name": "microservices and containerization",
+   "to": "4.2",
+   "pattern": "\\b(?:micro-?services?|containers?|docker|kubernetes|service-based)\\b"
+  },
+  {
+   "name": "scalability and capacity",
+   "to": "1.5",
+   "pattern": "\\b(?:scalab\\w+|scale up|scale out|growth in|future growth|capacity|load balanc\\w+)\\b"
+  },
+  {
+   "name": "technology stack and software",
+   "to": "4.7",
+   "pattern": "\\b(?:technology stack|programming language|database|dbms|software framework|browsers?|operating systems?|open[- ]source|control panel|full stack)\\b"
+  },
+  {
+   "name": "documentation and handover",
+   "to": "4.14",
+   "pattern": "\\b(?:documentation|source code|user manuals?|user guides?|technical manuals?|runbooks?|sop)\\b"
+  },
+  {
+   "name": "risk management",
+   "to": "4.15",
+   "pattern": "\\brisks?\\b"
+  },
+  {
+   "name": "agile / scrum methodology",
+   "to": "3.4",
+   "pattern": "\\b(?:agile|scrum|sprints?)\\b"
+  },
+  {
+   "name": "timelines, delivery schedule and deliverables",
+   "to": "3.6",
+   "pattern": "\\b(?:(?:project|implementation|delivery|overall)\\s+timelines?|timelines?\\s+(?:and|&)\\s+deliverables|milestones?|deliverables?|go-?live|within \\d+\\s*(?:days|weeks|months)|delivery schedule|(?:project|implementation|delivery|rollout)\\s+phases?|phased\\s+(?:approach|implementation|delivery|rollout))\\b"
+  },
+  {
+   "name": "project management and governance",
+   "to": "3.1",
+   "pattern": "\\b(?:project manage\\w+|project manager|pmp|pmbok|governance|steering committee)\\b"
+  },
+  {
+   "name": "project tracking and monitoring",
+   "to": "4.9",
+   "pattern": "\\b(?:progress reports?|project tracking|monitoring tools?|monitoring dashboard)\\b"
+  },
+  {
+   "name": "team and key personnel",
+   "to": "3.3",
+   "pattern": "\\b(?:project team|team members?|key personnel|staffing)\\b"
+  },
+  {
+   "name": "testing, QA and customization",
+   "to": "4.6",
+   "pattern": "\\b(?:uat|user acceptance|testing|test cases?|development|customi[sz]\\w+|staging|deployment)\\b"
+  },
+  {
+   "name": "scope and stakeholders",
+   "to": "1.2",
+   "pattern": "\\b(?:scope of work|stakeholders?|user groups?)\\b"
+  },
+  {
+   "name": "functional modules, portals and workflows",
+   "to": "1.4",
+   "pattern": "\\b(?:workflow\\w*|back[- ]office|automat\\w+|case management|approvals?|notifications?|document management|correspondence|file tracking|dispatch|dashboards?|portal\\w*|modules?|registrat\\w+|renewal\\w*|onboarding|applications? (?:form|processing|status|tracking|submission)|user management|reporting|reports?|compliance verification|financing|transaction\\w*|credit|repayment|ledger|content management|cms|search|requests?|activity history)\\b"
+  },
+  {
+   "name": "architecture and UI/UX",
+   "to": "4.1",
+   "pattern": "\\b(?:architecture|user interface|ui/ux|ux/ui|responsive|screens?|wireframes?)\\b"
+  },
+  {
+   "name": "functional module section/annex",
+   "to": "1.4",
+   "path": "(?:Technical Specifications?|Functional Requirements|Software Requirements|Scope of Work)"
+  },
+  {
+   "name": "infrastructure and managed services section",
+   "to": "5.1",
+   "path": "(?:Managed Infrastructure|Network Connectivity|Hosting|Data Center|Infrastructure Security)"
+  },
+  {
+   "name": "backup and recovery section",
+   "to": "5.4",
+   "path": "(?:Backup|Restoration|Disaster Recovery|Database Security)"
+  },
+  {
+   "name": "support and SLA section",
+   "to": "1.3",
+   "path": "(?:Monitoring, Support|Application Maintenance|Maintenance and Support)"
+  },
+  {
+   "name": "universal fallback (routes remaining technical items to 1.4)",
+   "to": "1.4",
+   "pattern": "."
+  }
+ ],
+ "vendor_full": "Sapphire Consulting Services (SCS)",
+ "proposal_title": "Technical Proposal",
+ "project_title": "Technical Proposal",
+ "module_skip": [
+  {
+   "from": "1.4",
+   "path": "^Schedule of Requirements(?:\\s*>\\s*Schedule of Requirements)?\\s*$",
+   "to": "commercial"
+  },
+  {
+   "from": "1.4",
+   "path": "(?:^|>\\s*)Annexure\\s*(?:>\\s*)?$|Declaration of Fees",
+   "to": "commercial"
+  },
+  {
+   "from": "1.4",
+   "path": "General Terms and Conditions|Format of Financial Proposal|Average Annual Turnover|Historical Contract|Bill of Quantity|Price Schedule",
+   "to": "commercial"
+  },
+  {
+   "from": "1.4",
+   "path": "Service Level Agreement",
+   "to": "4.13"
+  },
+  {
+   "from": "1.4",
+   "path": "^(?:\\d+\\.\\s*)?(Bid Data Sheet|Bidding Documents|Instructions to Bidders|Data Sheet|Eligibility|Evaluation Criteria)",
+   "unless_path": "> (?:\\d+(?:\\.\\d+)*\\.?\\s*)?(?:Security Management|Software Requirements|[^>]*Connectivity|[^>]*Hosting|[^>]*Disaster|[^>]*Infrastructure)[^>]*$|> Scope of Work",
+      "to": "commercial"
+  },
+  {
+   "from": "1.4",
+   "path": "(?:^|>\\s*)(?:REVISED BIDDING DOCUMENTS|Post-)\\s*(?:>|$)",
+   "to": "commercial"
+  },
+  {
+   "from": "1.4",
+   "path": "Instructions to Bidders|General Conditions of Contract|Special Conditions of Contract|Sample Forms|Invitation for Bids",
+   "unless": "\\b(?:portals?|websites?|microsites?|dashboards?|APIs?|servers?|databases?|backups?|vulnerabilit\\w+|CMS|UAT|disaster[- ]recovery|source code)\\b",
+      "unless_category": ["security", "technical", "evaluation_criteria"],
+      "to": "commercial"
+  },
+  {
+   "from": "1.4",
+   "path": "Data Sovereignty|Data Residency",
+   "to": "4.1"
+  },
+  {
+   "from": "1.4",
+   "path": "General Terms|Intellectual Property",
+   "to": "commercial"
+  },
+  {
+   "from": "1.4",
+   "path": "Payment Terms|Single Stage|Bid Securing|Performance Guarantee|Contract Form|Technical Evaluation|Similar (?:Nature )?Contracts|Eligibility|Commercial Requirements|Financial Situation|Contract Commitments",
+   "to": "commercial"
+  }
+ ]
+}
