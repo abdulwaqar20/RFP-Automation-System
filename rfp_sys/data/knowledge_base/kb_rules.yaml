@@ -1,0 +1,136 @@
+# =====================================================================================
+# Rules for the approved SCS paragraphs.            EDIT THIS FILE (no Python needed),
+# then run:   python cli.py kb            (rebuilds kb_map.json)   and   python cli.py kb --preview
+#
+# kb_map.json is generated from your DOCX files + this file. Do not edit kb_map.json.
+#
+# Every DOCX is split into units by its headings (see kb_map.json "unit"). Inside a unit, a rule
+# cuts out a run of paragraphs and says what to do with it. Anything NOT covered by a rule stays
+# where the heading mapping put it, as `fixed` text.
+#
+#   from      the paragraph where the run starts (the text it begins with, case-sensitive)
+#   until     the paragraph where the run stops (exclusive). Or use  count: N  paragraphs.
+#             Rules of one unit must be listed in document order.
+#   target    move the run to another subsection, e.g. "5.3" (default: the unit's subsection)
+#   category  fixed        always inserted, word for word
+#             conditional  inserted word for word ONLY if the RFP mentions one of `when`
+#             (regular expressions, any case)
+#   confirm   true  = held back until you also set  confirmed: true   (use for text that commits
+#             SCS to a technology / claim, or whose source is incomplete)
+#   position  start (default) = before the text written from the RFP, end = after it
+#   note      why it is held back / what to check (shown in the validation report)
+#   table_rows  (for a run that contains a table) per-row rules: row_match is a regex on the
+#             first cell; rows with no rule stay (fixed). The header row is always kept.
+# The wording of approved paragraphs is never changed. Unit headings are NOT copied: the
+# proposal structure supplies the headings.
+# =====================================================================================
+
+units:
+
+  # ---------------------------------------------------------------- Proposed Solution
+  "Proposed Solution & Methodology":
+    rules:
+    - {from: "Quality of Solution", until: "Needs Assessment and Planning", target: "1.1", category: fixed}
+    - {from: "Data Integration:", until: "Development and Customization:", category: conditional,
+       when: ["integrat", "migrat", "data source", "interface", "import", "legacy", "\\bAPI"]}
+    - {from: "Training and Change Management", until: "Deployment and Rollout:", category: conditional,
+       when: ["training", "change management", "capacity building", "handover", "knowledge transfer"]}
+    - {from: "The solution proposed in the proposal would allow", count: 1, position: end, category: fixed}
+
+  # ---------------------------------------------------------------- Scalability
+  "Scalability":
+    rules:
+    - {from: "At SCS, we are focused on delivering a highly scalable", count: 2, category: conditional,
+       when: ["scalab", "react", "node\\.?js", "web[- ]based", "web application"], confirm: true,
+       note: "Commits the solution to React (frontend) and Node.js (backend). Confirm this is the stack for this project."}
+    - {from: "We will employ a generic framework", count: 3, target: "4.4", category: conditional,
+       when: ["integrat", "interface", "\\bAPI", "\\bXML", "data exchange"], confirm: true,
+       note: "Source text is incomplete: the lists after 'integration with any organization through:' and 'several key functionalities:' are missing (only 'Data encryption...' exists). Complete the DOCX, run 'cli.py kb', then confirm."}
+    - {from: "Sapphire would develop an operational dashboard", count: 2, target: "4.12", category: conditional,
+       when: ["dashboard", "chart", "analytic", "\\bMIS\\b", "\\bKPI", "graphical"]}
+    - {from: "The Sapphire Consulting Services (SCS) will initiate the discovery", count: 1, target: "4.10", category: fixed}
+    - {from: "The Project will be as a service design proposal", count: 1, target: "4.11", category: fixed, confirm: true,
+       note: "Ends with 'the following main points:' but the list is missing in the source; says a service design was already submitted."}
+    - {from: "Sapphire Consulting Services (SCS) will submit a detailed schedule", count: 1, target: "3.6", category: fixed,
+       confirm: true,
+       note: "Contains an internal note: '(this part has major technical points in technical evaluation)'. Fix the source DOCX (or accept it), run 'cli.py kb', then confirm."}
+    - {from: "The system will be integrated with importing of reports", count: 1, target: "4.4", category: conditional,
+       when: ["import", "\\bPDF", "excel", "\\bCSV", "report"]}
+
+  # ---------------------------------------------------------------- Project management
+  "Project Management and utilizing Industry Standards in SCS":
+    rules:
+    - {from: "Note:", count: 2, category: fixed, confirm: true,
+       note: "Says the detailed Project Plan is submitted as a separate document. Confirm that is true for this bid."}
+
+  # ---------------------------------------------------------------- Security
+  "User Authentication":
+    rules:
+    - {from: "Encryption", until: "CAPTCHA", category: conditional,
+       when: ["password", "authenticat", "login", "log-in", "credential"]}
+    - {from: "CAPTCHA", until: "Role Based Securities", category: conditional,
+       when: ["captcha", "\\bbots?\\b", "brute", "automated login"]}
+    - {from: "Role Based Securities", until: "Web application Modularization", category: conditional,
+       when: ["role", "permission", "\\bRBAC", "access control", "authoriz", "authoris", "privilege"]}
+    - {from: "Web application Modularization", until: "Access Control", category: conditional,
+       when: ["modul", "menu", "role"], confirm: true,
+       note: "Describes a specific implementation (menu library, controllers/views). Confirm it is your design here."}
+
+  "Data Security":
+    rules:
+    - {from: "Encryption", until: "Exchange of Data", category: conditional,
+       when: ["encrypt", "\\bAES", "confidential", "cryptograph", "data protection", "secure communication"]}
+    - {from: "Exchange of Data", category: conditional,
+       when: ["\\bSSL", "\\bTLS", "https", "encrypt", "secure communication", "in transit"]}
+
+  "Data Integrity":
+    rules:
+    - {from: "Logging and Auditing", until: "Detection & Prevention", category: conditional,
+       when: ["\\blog", "audit", "trail", "monitor"]}
+    - {from: "Detection & Prevention", category: conditional,
+       when: ["tamper", "integrity", "\\bCSRF", "forgery", "request validation"], confirm: true,
+       note: "Mentions the Apache .htaccess file (the heading has the typo 'tempering'). Confirm the web server."}
+
+  "Application Security Standards and Practices":
+    rules:
+    - {from: "Secure Development", until: "Remove default users, define users in active directory", category: fixed}
+    - {from: "Remove default users, define users in active directory", count: 1, category: conditional,
+       when: ["active directory", "\\bLDAP", "directory service"]}
+    - {from: "Avoid administrator credentials for deployment", until: "OWASP Top 10 Standard", category: fixed}
+    - {from: "OWASP Top 10 Standard", until: "ASVS Controls", category: conditional,
+       when: ["owasp", "vulnerab", "penetration", "security testing", "web application", "secure coding", "security standard"]}
+    - {from: "ASVS Controls", until: "Most Common Attacks", category: conditional,
+       when: ["asvs", "owasp", "application security", "security testing", "vulnerab", "penetration"]}
+    - {from: "Most Common Attacks", until: "Security Checklist", category: conditional,
+       when: ["owasp", "attack", "firewall", "\\bWAF", "injection", "vulnerab", "penetration"]}
+    - from: "Security Checklist"
+      until: "Image Hashing Implementation"
+      category: fixed
+      table_rows:
+      - {row_match: "^Encryption$", category: conditional,
+         when: ["encrypt", "\\bAES", "confidential", "cryptograph", "data protection"]}
+      - {row_match: "^(Two-factor Authentication|Prevent 2FA bypass)", category: conditional,
+         when: ["two[- ]factor", "\\b2FA", "multi[- ]factor", "\\bMFA", "\\bOTP", "one[- ]time"]}
+      - {row_match: "^Recaptcha", category: conditional, when: ["captcha", "\\bbots?\\b"]}
+      - {row_match: "^(Root Detection|Screenshot|Implement Jailbreak|Disable Screen Caching)", category: conditional,
+         when: ["mobile", "android", "\\bios\\b", "jailbreak", "rooted", "smartphone"]}
+      - {row_match: "^(Apache and OpenSSL|Updated Javascript)", category: conditional,
+         when: ["apache", "openssl", "jquery", "bootstrap"], confirm: true,
+         note: "Rows name Apache/OpenSSL/jQuery/Bootstrap. Confirm these are in this project's stack."}
+    - {from: "Image Hashing Implementation", until: "Rate Limiting", target: "5.4", category: conditional,
+       when: ["image", "photograph", "\\bphoto", "scanned", "scanning", "biometric", "\\bhash"]}
+    - {from: "Rate Limiting", until: "Use API Gateway Solutions", target: "4.5", category: conditional,
+       when: ["rate limit", "throttl", "denial[- ]of[- ]service", "\\bDoS\\b", "DDoS", "brute"]}
+    - {from: "Use API Gateway Solutions", count: 1, target: "4.5", category: conditional,
+       when: ["rate limit", "throttl", "API gateway", "NGINX"], confirm: true,
+       note: "Names Amazon API Gateway / NGINX. The RFP is on-premises / data-centre hosted, so confirm before use."}
+    - {from: "Monitor and Adjust", until: "Security Risks of Unencrypted Databases", target: "4.5", category: conditional,
+       when: ["rate limit", "throttl", "denial[- ]of[- ]service", "\\bDoS\\b", "DDoS", "brute"]}
+    - {from: "Security Risks of Unencrypted Databases", until: "Encryption: Encrypting the database", target: "5.3",
+       category: conditional,
+       when: ["local database", "mobile app", "offline", "sqlite", "encrypt", "at rest", "data protection"]}
+    - {from: "Encryption: Encrypting the database", count: 1, target: "5.3", category: conditional,
+       when: ["postgres", "pgcrypto", "encrypt"], confirm: true,
+       note: "Names PostgreSQL (pgcrypto). Confirm the database product for this project."}
+    - {from: "Access Controls: Implementing strict", target: "5.3", category: conditional,
+       when: ["local database", "mobile app", "offline", "sqlite", "encrypt", "at rest", "data protection"]}

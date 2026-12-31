@@ -1,0 +1,60 @@
+# Python and local configuration
+venv/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+.env.*
+!.env.example
+!.env.sample
+!.env.template
+modal_ctl.ps1
+app.py
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+~$*
+
+# Local project notes, inputs and generated files
+/files.py
+/PROJECT_DOCUMENTATION.md
+/PROJECT_DUMP.md
+/PROJECT_DUMP.txt
+/RFP_SCORE_CHANGE_PLAN.txt
+/CDNs-RFP.pdf
+.dist
+
+# RFP-Evaluation local data and frontend output
+/RFP-Evaluation/data/
+/RFP-Evaluation/output/
+/RFP-Evaluation/**/.cache/
+/RFP-Evaluation/frontend/node_modules/
+/RFP-Evaluation/frontend/dist/
+/RFP-Evaluation/RFP-Evaluation.zip
+
+# rfp_sys client data and caches
+/rfp_sys/data/jobs/
+/rfp_sys/**/*.pdf
+/rfp_sys/data/.vector_cache.pkl
+/rfp_sys/data/.llm_cache/
+
+# rfp_sys local backups and helper scripts
+/rfp_sys/**/_backups/
+/rfp_sys/**/project_scan.txt
+/rfp_sys/**/project_scan.json
+/rfp_sys/**/check_fixes.py
+/rfp_sys/**/proposal.backup.py
+/rfp_sys/**/reorganize.py
+
+# rfp_sys generated knowledge-base files and local copies
+/rfp_sys/data/knowledge_base/kb_map.json
+/rfp_sys/data/knowledge_base/kb_paragraph_map.csv
+/rfp_sys/data/knowledge_base/kb_preview.docx
+/rfp_sys/data/knowledge_base/*.bak
+/rfp_sys/resources/proposal_structure-Copy.json
+/rfp_sys/rfp_sys/proposal/proposal-Copy.py
+/rfp_sys/rfp_sys/proposal/proposal - Copy.py
