@@ -25,6 +25,8 @@ Resume Shortlister; FastAPI serves its build (`frontend/dist`). While changing t
    - Scanned PDF: ~8–10 s per page the first time (an 80-page scan ≈ 13 min); progress is shown and the page
      refreshes itself. Uploading the same file again is instant (cache).
 2. **Questions** — answer them; the verdict tiles and the verdict chip in the tab bar update with every answer.
+   - Questions are numbered Q-01, Q-02 … in the order shown: Eligibility, Bid rules, Scored items, Documents.
+   - If the tender has lots, each question starts with the lot (`Lot-I:`, `Lot-II:`).
    - Numbers are typed as plain numbers (`150000000` or `150,000,000`); the PKR value is shown under the box.
    - Amber boxes are warnings: unclear RFP wording, contradictions, low OCR confidence. The "Gaps & warnings" tile
      shows only those.
@@ -36,11 +38,25 @@ Resume Shortlister; FastAPI serves its build (`frontend/dist`). While changing t
 What to look at while testing: are any eligibility criteria missing? any numbers wrong? any question unclear?
 Every finding cites its page, so it can be checked against the PDF quickly.
 
+Questions and numbers are saved when a tender is uploaded. After a code change, delete the tender and upload it
+again to see the new questions.
+
+## Verdict and score
+
+- The verdict comes only from the **mandatory** questions. The score never decides it.
+  Any mandatory answer No → not eligible; any blank or unclear → needs review; all Yes → eligible.
+- If the tender has lots, one eligible lot is enough. The page shows a verdict per lot.
+- If no eligibility criteria could be read from the PDF, the verdict is **needs review**.
+- The Technical Score is shown per lot on the Tenders list and the tender page as `min–max / total`, with the
+  passing marks. Slab questions (years, number of projects) give exact marks. Items judged by a committee give a
+  rough range from the answer: ready 60–100% of the marks, partly ready 20–60%, not ready 0.
+- A tender awarded on price alone (no technical marks, e.g. SPHF) shows `—`.
+
 ## Optional: AI check with the Qwen model
 
 Copy `.env.example` to `.env` and fill in the Colab worker's link and key (see `colab/README.md`), or point it at
 the local Ollama. The AI makes yes/no questions more specific and flags ambiguous wording; its suggestions are
-validated (no number may be dropped or invented) and the app works the same without it.
+validated (no number may be dropped or invented) and the app works the same without it. It never changes marks.
 
 ## Command line (no web page)
 
@@ -50,16 +66,27 @@ validated (no number may be dropped or invented) and the app works the same with
 
     python -m unittest discover -s tests -t .
 
-The CDNS and SPHF tests use the real tenders and are skipped when the files are not found
-(`RFP_CDNS_PDF`, `RFP_SPHF_PDF`; the SPHF test also needs its OCR cache or `RFP_SLOW_TESTS=1`).
+The tests that use real tenders are skipped when the files are not found:
+
+| Variable | Tender |
+|---|---|
+| `RFP_CDNS_PDF` | CDNS |
+| `RFP_SPHF_PDF` | SPHF |
+| `RFP_SPHF_REVISED_PDF` | SPHF (revised) |
+| `RFP_HEMIS_PDF` | HEMIS |
+| `RFP_PSEB_PDF` | PSEB |
+
+The SPHF test also needs its OCR cache or `RFP_SLOW_TESTS=1`.
 
 ## What it understands today
 
 | Document type | How it is read | Example |
 |---|---|---|
-| Federal EPADS tender (digital) | `EPADS_SBD` profile: Bid Data Sheet, eligibility table, evaluation criteria with marks and slabs | CDNS P81748 |
+| Federal EPADS tender (digital) | `EPADS_SBD` profile: Bid Data Sheet, eligibility table, evaluation criteria with marks and slabs (also criteria without numbers) | CDNS P81748, PSEB |
 | Bid Data Sheet as "ITB x.y — value" table (Sindh SPPRA, PPRA, World Bank style; scanned or digital) | `BDS_TABLE` profile: BDS values, qualification items a) b) c) … | SPHF PK-SPHF-21-NC-NCB |
 | Eligibility table "# \| Criterion \| Requirement \| Evidence" (e.g. in the terms of reference), with any profile | `criteria_table.py`: used when it says it replaces the data sheet's requirements (the replaced items stay in Findings, marked) or when nothing else was found; the Evidence column becomes the document checklist | revised SPHF p.75–76 |
+| Marks table "S# \| Evaluation Criteria \| Weightage" with `NN Marks`, one per lot | `marks_table.py`: used only when no technical evaluation was found by the readers above; sub-items and year slabs become scored questions | HEMIS |
+| Numbered eligibility items per lot, bid security table | `lot_eligibility.py`: used when no eligibility requirements were found; adds the bid security per lot | HEMIS |
 | Forms signed by every bidder (affidavit, integrity pact, undertaking) | `forms.py`: checklist items when the RFP's lists don't already name them; an affidavit with no matching eligibility item also gets a yes/no question | SPHF p.79–80, CDNS p.67 |
 | Anything else | General rules only: bid security, validity, deadlines, penalties, uptime …; other requirements listed for review | — |
 
@@ -75,11 +102,12 @@ the question's history and is not copied to the company profile.
 | `rfp_pipeline/cleaning.py` | 4 | Headers/footers, printed page numbers (PDF pages used when numbering is inconsistent) |
 | `rfp_pipeline/structure.py` | 5 | Sections from the table of contents or standard section names, standard text (ITB/GCC), paragraphs |
 | `rfp_pipeline/profiles/` | 5–7 | Template readers: `epads.py`, `bds_table.py` |
+| `rfp_pipeline/marks_table.py`, `lot_eligibility.py` | 6–7 | Readers for "Weightage / NN Marks" tables and per-lot eligibility items |
 | `rfp_pipeline/rules.py`, `normalize.py` | 6, 8 | Keyword categories, facts anywhere in the document; PKR, dates, durations, OCR text repair |
 | `rfp_pipeline/pipeline.py` | 8–9 | Fact merging, precedence (data sheet over standard text), conflicts, linking knock-out to scored criteria |
-| `rfp_pipeline/questions.py` | 10–13 | Questions (values per FY, counts, yes/no), one question for knock-out + marks |
+| `rfp_pipeline/questions.py` | 10–13 | Questions (values per FY, counts, yes/no), one question for knock-out + marks; numbers them in display order |
 | `rfp_pipeline/llm.py` | 7, 12–13 | Optional AI rewording and ambiguity check, with validation |
-| `rfp_pipeline/evaluate.py` | 16 | Status per answer, verdict, score range, gaps |
+| `rfp_pipeline/evaluate.py` | 16 | Status per answer, verdict (per lot), score range, gaps |
 | `app/` | 14–17 | FastAPI backend, SQLite storage with answer history, company profile; serves the frontend build |
 | `frontend/` | 15 | React + Vite web page (Sapphire theme, as the Resume Shortlister) |
 | `colab/` | §2.2 | Colab model worker with API key |
